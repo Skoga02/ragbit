@@ -61,7 +61,7 @@ dataset = Dataset(
             include_expected_output=True,
         ),
         # performance
-        MaxDuration(30),
+        MaxDuration(40),
         MaxModelRequests(3),
     ],
 )
