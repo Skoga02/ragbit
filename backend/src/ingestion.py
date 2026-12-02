@@ -1,8 +1,10 @@
+import time
+from pathlib import Path
+
 import lancedb
 from backend.constants import DATA_PATH, VECTOR_DATABASE_PATH
-from pathlib import Path
-import time
 from backend.data_models import Article
+
 
 def setup_vector_db(path):
     Path(path).mkdir(exist_ok=True)
@@ -14,7 +16,7 @@ def setup_vector_db(path):
 
 def ingest_docs_to_vector_db(table):
     for file in DATA_PATH.glob("*.txt"):
-        with open(file, "r") as f:
+        with open(file) as f:
             content = f.read()
 
         doc_id = file.stem
@@ -36,6 +38,7 @@ def ingest_docs_to_vector_db(table):
         print(table.to_pandas().shape)
         print(table.to_pandas()["filename"])
         time.sleep(10)
+
 
 if __name__ == "__main__":
     vector_db = setup_vector_db(VECTOR_DATABASE_PATH)
